@@ -23,6 +23,7 @@ products_collection = db.products
 categories_collection = db.categories
 extras_collection = db.extras
 users_collection = db.users
+orders_collection = db.orders
 
 app = FastAPI(title="Cafe Ordering System API")
 
