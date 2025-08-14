@@ -79,6 +79,38 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
+class OrderItemExtra(BaseModel):
+    id: str
+    name: str
+    price: float
+
+class OrderItem(BaseModel):
+    product_id: str
+    product_name: str
+    product_price: float
+    quantity: int
+    extras: List[OrderItemExtra] = []
+    item_total: float
+
+class OrderBase(BaseModel):
+    customer_name: str
+    customer_phone: str
+    table_number: Optional[int] = None
+    items: List[OrderItem]
+    total_amount: float
+    payment_method: str = "cash"  # cash, card
+    notes: Optional[str] = ""
+
+class Order(OrderBase):
+    id: str
+    order_number: str
+    status: str = "new"  # new, preparing, ready, delivered, cancelled
+    created_at: datetime
+    updated_at: datetime
+
+class OrderStatusUpdate(BaseModel):
+    status: str
+
 # Authentication functions
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
